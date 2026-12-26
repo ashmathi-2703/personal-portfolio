@@ -6,7 +6,7 @@
   <title>Ashmathi B — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #050508;
@@ -35,6 +35,20 @@
       line-height: 1.6;
       overflow-x: clip;
       -webkit-text-size-adjust: 100%;
+    }
+
+    .sig-name {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 1.24em;
+      letter-spacing: 0.01em;
+      background: linear-gradient(95deg, #22d3ee, #c084fc 48%, #f472b6 88%, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-right: 0.06em;
+      filter: drop-shadow(0 0 12px rgba(192, 132, 252, 0.38));
     }
 
     /* Tech Background Image + SVG Fallback Layer */
@@ -124,7 +138,7 @@
       color: #ffffff;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 1.05rem;
       white-space: nowrap;
     }
 
@@ -193,7 +207,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.95rem;
       margin: 0.65rem 0 1.5rem;
     }
 
@@ -213,29 +227,36 @@
       color: transparent;
     }
 
-    /* Floating 3D Glass Badges */
-    .float-badge-3d {
+    /* Boxless Large Floating Symbols */
+    .float-symbol-pure {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: clamp(46px, 9vw, 58px);
-      height: clamp(46px, 9vw, 58px);
-      border-radius: 18px;
-      font-size: clamp(1.35rem, 3.6vw, 1.8rem);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(124, 58, 237, 0.34));
-      border: 1px solid rgba(192, 132, 252, 0.52);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(34, 211, 238, 0.38);
-      animation: iconFloat 3.4s ease-in-out infinite;
+      font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+      line-height: 1;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      filter: drop-shadow(0 10px 22px rgba(168, 85, 247, 0.55)) drop-shadow(0 0 18px rgba(34, 211, 238, 0.42));
+      animation: iconFloatPure 3.4s ease-in-out infinite;
+      user-select: none;
     }
 
-    .float-badge-3d.glow-pink { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(236, 72, 153, 0.48); animation-delay: 0.4s; }
-    .float-badge-3d.glow-amber { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(251, 191, 36, 0.42); animation-delay: 0.2s; }
+    .float-symbol-pure.glow-pink {
+      filter: drop-shadow(0 10px 22px rgba(236, 72, 153, 0.6)) drop-shadow(0 0 18px rgba(168, 85, 247, 0.45));
+      animation-delay: 0.45s;
+    }
 
-    @keyframes iconFloat {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-9px) rotate(3deg); }
+    .float-symbol-pure.glow-amber {
+      filter: drop-shadow(0 10px 22px rgba(251, 191, 36, 0.55)) drop-shadow(0 0 18px rgba(34, 211, 238, 0.35));
+      animation-delay: 0.25s;
+    }
+
+    @keyframes iconFloatPure {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-11px) rotate(4deg); }
     }
 
     .btn {
@@ -261,9 +282,22 @@
 
     /* Hero */
     .hero { padding: clamp(2.8rem, 7vw, 4.4rem) 0 3rem; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2rem; align-items: center; }
-    .hero h1 { margin: 0.9rem 0 0.85rem; font-family: 'Syne', 'Space Grotesk', sans-serif; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.06; letter-spacing: -0.02em; }
-    .hero p { margin: 0 0 1.65rem; color: var(--muted); font-size: clamp(0.96rem, 2.2vw, 1.06rem); max-width: 54ch; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 2rem; align-items: center; }
+    .hero h1 { margin: 0.85rem 0 0.45rem; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.1rem, 5.2vw, 3.35rem); line-height: 1.08; letter-spacing: -0.02em; }
+    .hero-role { margin: 0 0 0.85rem; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.08rem, 2.5vw, 1.42rem); font-weight: 700; color: #e9d5ff; }
+    .hero-role span { color: #22d3ee; margin: 0 0.35rem; }
+    .hero p.hero-desc { margin: 0 0 1.25rem; color: var(--muted); font-size: clamp(0.98rem, 2.1vw, 1.08rem); max-width: 54ch; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.55rem; }
+    .hero-tag {
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(124, 58, 237, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+    }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
     /* Equal-Size Floating Stage for Robot, Book, Brain */
@@ -421,10 +455,9 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      border-radius: 50%;
       mix-blend-mode: screen;
-      -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 74%);
-      mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle, #000 56%, transparent 76%);
+      mask-image: radial-gradient(circle, #000 56%, transparent 76%);
       filter: drop-shadow(0 18px 36px rgba(168, 85, 247, 0.72)) drop-shadow(0 0 28px rgba(34, 211, 238, 0.48));
       animation: brainFloatPure 4.2s ease-in-out infinite;
     }
@@ -432,7 +465,6 @@
       0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
       50% { transform: translate3d(0, -14px, 0) scale(1.04); }
     }
-    .brain-caption { margin-top: 0.55rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #e9d5ff; letter-spacing: 0.04em; }
 
     /* Projects */
     .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -548,7 +580,7 @@
     <div class="container nav-wrap">
       <a href="#home" class="brand">
         <span class="brand-badge">A</span>
-        <span>Ashmathi B</span>
+        <span class="sig-name">Ashmathi B</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
       <nav aria-label="Primary">
@@ -569,12 +601,19 @@
     <section id="home" class="hero">
       <div class="container hero-grid">
         <div class="reveal">
-          <span class="eyebrow">Systems &amp; Software Portfolio</span>
-          <h1>Code with <span class="accent">Precision</span></h1>
-          <p>
-            Hi, I'm Ashmathi B — building dependable backend services, clean web interfaces,
-            AI/ML workflows, and automated DevOps pipelines.
+          <span class="eyebrow">Portfolio Hero Section</span>
+          <h1>Hi, I'm <span class="sig-name">Ashmathi B</span></h1>
+          <div class="hero-role">Full Stack Developer <span>|</span> CSE Student</div>
+          <p class="hero-desc">
+            Passionate about building intelligent, scalable and user-friendly software using
+            Java, Python and modern web technologies.
           </p>
+          <div class="hero-tags" aria-label="Core focus areas">
+            <span class="hero-tag">Java</span>
+            <span class="hero-tag">Python</span>
+            <span class="hero-tag">Full Stack</span>
+            <span class="hero-tag">AI/ML</span>
+          </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore Projects</a>
             <button type="button" class="btn btn-ghost" onclick="downloadResume()">Download Resume</button>
@@ -595,12 +634,13 @@
       <div class="container">
         <div class="title-row reveal">
           <h2 class="section-title">About <span class="accent">Me</span></h2>
+          <span class="float-symbol-pure glow-pink" aria-hidden="true">❓</span>
         </div>
 
         <div class="about-grid">
           <div class="glass-card about-text reveal">
             <p>
-              I'm <strong>Ashmathi B</strong>, a developer passionate about turning complex
+              I'm <strong class="sig-name">Ashmathi B</strong>, a developer passionate about turning complex
               problems into reliable, tested software from end to end.
             </p>
             <p>
@@ -609,7 +649,7 @@
             </p>
           </div>
 
-          <aside class="terminal-box reveal" aria-label="Animated zsh terminal">
+          <aside class="terminal-box reveal" id="terminalBox" aria-label="Animated zsh terminal">
             <div class="terminal-header">
               <span class="dots"><i></i><i></i><i></i></span>
               <span>ashmathi@cse-lab ~ zsh</span>
@@ -625,7 +665,7 @@
       <div class="container">
         <div class="title-row reveal">
           <h2 class="section-title">My <span class="accent">Education</span></h2>
-          <span class="float-badge-3d glow-amber" aria-hidden="true">🎓</span>
+          <span class="float-symbol-pure glow-amber" aria-hidden="true">🎓</span>
         </div>
 
         <div class="edu-layout">
@@ -656,12 +696,12 @@
       </div>
     </section>
 
-    <!-- Skills + Increasing Graph + Boxless Floating Brain -->
+    <!-- Skills + Boxless Floating Brain -->
     <section id="skills">
       <div class="container">
         <div class="title-row reveal">
           <h2 class="section-title">Technical &amp; <span class="accent">Soft Skills</span></h2>
-          <span class="float-badge-3d glow-pink" aria-hidden="true">📈</span>
+          <span class="float-symbol-pure glow-pink" aria-hidden="true">📈</span>
         </div>
 
         <div class="skills-top-grid">
@@ -706,7 +746,6 @@
                 onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='assets/brain.png';}else{this.outerHTML='<div style=\'font-size:clamp(7.5rem,20vw,12rem);line-height:1;filter:drop-shadow(0 18px 38px rgba(168,85,247,0.75))\'>🧠</div>';}"
               />
             </div>
-            <div class="brain-caption">Systems Thinking • Problem Solving • AI &amp; DevOps</div>
           </div>
         </div>
       </div>
@@ -717,6 +756,7 @@
       <div class="container">
         <div class="title-row reveal">
           <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
+          <span class="float-symbol-pure" aria-hidden="true">🚀</span>
         </div>
 
         <div class="projects-grid">
@@ -743,7 +783,7 @@
               <span>Python</span><span>FastAPI</span><span>Streamlit</span><span>REST API</span><span>AI</span>
             </div>
             <div class="proj-actions">
-              <a class="proj-btn" href="https://github.com/ashmathi-2703" target="_blank" rel="noopener">GitHub</a>
+              <a class="proj-btn" href="https://github.com/ashmathi-2703/BugBlitz" target="_blank" rel="noopener">GitHub</a>
               <a class="proj-btn" href="#contact">Live Demo</a>
             </div>
           </article>
@@ -813,8 +853,8 @@
       <div class="container">
         <div class="title-row reveal">
           <h2 class="section-title">Get in <span class="accent">Touch</span></h2>
-          <span class="float-badge-3d" aria-hidden="true">📞</span>
-          <span class="float-badge-3d glow-pink" aria-hidden="true">✉️</span>
+          <span class="float-symbol-pure glow-amber" aria-hidden="true">📞</span>
+          <span class="float-symbol-pure glow-pink" aria-hidden="true">✉️</span>
         </div>
 
         <div class="contact-grid">
@@ -866,7 +906,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">© 2026 Ashmathi B • Built with precision</div>
+    <div class="container">© 2026 <span class="sig-name">Ashmathi B</span> • Built with precision</div>
   </footer>
 
   <script>
@@ -885,7 +925,9 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+    /* Repeatable Line-by-Line Terminal Reveal on Every Scroll Enter */
     const term = document.getElementById('terminalOutput');
+    const terminalBox = document.getElementById('terminalBox');
     const lines = [
       '$ java -version && python3 --version',
       '  openjdk 21  |  Python 3.12',
@@ -896,21 +938,48 @@
       '$ echo "CI/CD pipeline ready to deploy!"',
       '  CI/CD pipeline ready to deploy!'
     ];
-    let li = 0, ci = 0;
-    function typeTerm() {
-      if (li >= lines.length) return;
-      term.textContent += lines[li][ci] || '';
-      ci += 1;
-      if (ci > lines[li].length) {
-        term.textContent += '\n';
-        li += 1;
-        ci = 0;
-        setTimeout(typeTerm, 220);
-      } else {
-        setTimeout(typeTerm, 22);
+    let termTimer = null;
+    let isTyping = false;
+
+    function runTerminalSequence() {
+      clearTimeout(termTimer);
+      term.textContent = '';
+      isTyping = true;
+      let li = 0;
+      let ci = 0;
+
+      function step() {
+        if (li >= lines.length) {
+          isTyping = false;
+          return;
+        }
+        const currentLine = lines[li];
+        if (ci < currentLine.length) {
+          term.textContent += currentLine[ci];
+          ci += 1;
+          termTimer = setTimeout(step, 18);
+        } else {
+          term.textContent += '\n';
+          li += 1;
+          ci = 0;
+          termTimer = setTimeout(step, 190);
+        }
       }
+      step();
     }
-    typeTerm();
+
+    const terminalObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !isTyping) {
+          runTerminalSequence();
+        } else if (!entry.isIntersecting) {
+          clearTimeout(termTimer);
+          isTyping = false;
+          term.textContent = '';
+        }
+      });
+    }, { threshold: 0.25 });
+    terminalObserver.observe(terminalBox);
 
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-links a');
@@ -938,6 +1007,7 @@
     function downloadResume() {
       const text = [
         'ASHMATHI B',
+        'Full Stack Developer | CSE Student',
         'Email: ashmathib7@gmail.com',
         'B.E. Computer Science and Engineering (2024–2028)',
         'Peri Institute of Technology | CGPA: 8.0/10',
